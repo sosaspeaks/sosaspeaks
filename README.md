@@ -28,6 +28,16 @@
 
 ---
 
+<a href="https://sosaspeaks.org/sosaspins.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="sosaspins-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="sosaspins-light.svg?v=1" />
+    <img alt="Recent SosaSpins Album Ratings" src="sosaspins-dark.svg?v=1" />
+  </picture>
+</a>
+
+---
+
 ## 📚 Books I'm Currently Reading
 <!-- GOODREADS-LIST:START -->
 - [Hyperpolitics: Extreme Politicization without Political Consequences](https://www.goodreads.com/review/show/8947765449?utm_medium=api&utm_source=rss) by Anton Jäger (⭐️3.9)
