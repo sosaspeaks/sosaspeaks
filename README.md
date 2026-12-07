@@ -7,21 +7,31 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
-  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=2" />
+  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg?v=2" />
 </picture>
-
 
 > ## “How it is we have so much information, but know so little?”
 
-🎓 *Computing and Law @ Northeastern University '29*
-🎻 *10+ years on violin*
+🎓 *Computing & Law @ Northeastern University '29*  
+🎻 *10+ years on violin*  
+🌐 *Writing, music logging & digital archiving at [sosaspeaks.org](https://sosaspeaks.org)*
 
-### Books I'm currently reading
+---
+
+## 🛠️ Projects & Repositories
+
+- **[SosaSpeaks & SosaSpins (`sosaspeaks.github.io`)](https://github.com/sosaspeaks/sosaspeaks.github.io)** — Personal editorial publication, music logging feed, 6×6 monthly album challenge grid, Top 100 list, and media archive backed by Supabase and Cloudflare R2.
+- **[`sosa-pod`](https://github.com/sosaspeaks/sosa-pod)** — Local-first Python web tool for indexing Rockbox music libraries across flash-modded iPods and DAPs and matching imported playlists offline.
+- **Homelab & Desktop Tooling** — Self-hosted Linux services (Jellyfin, BookOrbit, Vaultwarden) exposed via Cloudflare Tunnels, paired with custom Rainmeter system widgets and PowerShell/Python automation.
+
+---
+
+## 📚 Books I'm Currently Reading
 <!-- GOODREADS-LIST:START -->
 - [Hyperpolitics: Extreme Politicization without Political Consequences](https://www.goodreads.com/review/show/8947765449?utm_medium=api&utm_source=rss) by Anton Jäger (⭐️3.9)
-- [Programmed to Kill: The Politics of Serial Murder](https://www.goodreads.com/review/show/8944068083?utm_medium=api&utm_source=rss) by David    McGowan (⭐️3.88)
+- [Programmed to Kill: The Politics of Serial Murder](https://www.goodreads.com/review/show/8944068083?utm_medium=api&utm_source=rss) by David McGowan (⭐️3.88)
 - [Everyday Life in the North Korean Revolution, 1945–1950](https://www.goodreads.com/review/show/7271374117?utm_medium=api&utm_source=rss) by Suzy Kim (⭐️4.26)
 - [Socialism…Seriously: A Brief Guide to Human Liberation](https://www.goodreads.com/review/show/8827868767?utm_medium=api&utm_source=rss) by Danny Katch (⭐️3.89)
 - [Economic and Philosophic Manuscripts of 1844](https://www.goodreads.com/review/show/7231140920?utm_medium=api&utm_source=rss) by Karl Marx (⭐️4.23)
@@ -31,13 +41,25 @@
 ---
 
 ## ✍️ Featured Articles
-> Essays, critiques, and reflections from [SosaSpeaks.org](https://sosaspeaks.org)
+> Long-form essays, political critiques, and legal/historical analyses published on [SosaSpeaks.org](https://sosaspeaks.org)
 
-- #### 📰 [CFC: Netanyahu's Address to Congress](https://sosaspeaks.org/articles/bibicongressone081424.html)
-> Contextualizing and Fact-Checking (CFC) Prime Minister of Israel Benjamin Netanyahu's Address to Congress on July 24, 2024.
+### 🗞 [From Momentum to Mediocrity: A Campaign That Lost Its Spark](https://sosaspeaks.org/articles/kamalacampaign110424.html)
+*November 4, 2024 · Politics · 15 min read*
 
-- #### 🗞 [From Momentum to Mediocrity: A Campaign That Lost Its Spark](https://sosaspeaks.org/articles/kamalacampaign110424.html)
-> Critiquing the rushed, idealist presidential campaign of Kamala Harris in 2024.
+A data-backed audit of Kamala Harris's 106-day presidential run—tracing how early post-dropout enthusiasm stalled as the campaign conceded ground to right-wing framing on border policy, fracking, housing deregulation, and Gaza.
 
-- #### 🔎 [The Moral Dilemma of Defying Law for One’s Convictions](https://sosaspeaks.org/articles/defyinglaw050124.html)
-> Cowritten with peer *rawls*, analyzing when law conflicts with morals.
+> *"Running on a ticket without Joe Biden gives her a chance to distance herself from his extreme pro-Israel position, but she has failed to take a step toward that, despite it hurting her poll numbers."*
+
+### 📰 [CFC: Netanyahu's Address to Congress](https://sosaspeaks.org/articles/bibicongressone081424.html)
+*August 19, 2024 · Politics & History · 20 min read*
+
+A line-by-line Context and Fact Check (CFC) deconstructing Benjamin Netanyahu's July 24, 2024 joint address to Congress—examining rhetorical framing, biblical citations, First Amendment protections around flag burning, and logical fallacies in Western media commentary.
+
+> *"Supporting something/someone does not always mean directly fighting side-by-side with such a thing/person – this is quite literally the concept of foreign aid."*
+
+### 🔎 [The Moral Dilemma of Defying Law for One’s Convictions](https://sosaspeaks.org/articles/defyinglaw050124.html)
+*May 1, 2024 · Ethics, History & Politics · 9 min read · Cowritten with peer rawls*
+
+An examination of civil disobedience versus working inside unjust legal systems—weighing Kantian duty and Mill's utilitarianism against the histories of the Black Panther Party, Eugene V. Debs, Edward Snowden, and Elouise Cobell.
+
+> *"Protestors vow more civil disobedience."*
