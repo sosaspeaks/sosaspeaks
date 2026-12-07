@@ -14,9 +14,9 @@
 
 > ## “How it is we have so much information, but know so little?”
 
-<div align="center">🎓 *Computing & Law @ Northeastern University '29*  
+🎓 *Computing & Law @ Northeastern University '29*  
 🎻 *10+ years on violin*  
-🌐 *Writing, music logging & digital archiving at [sosaspeaks.org](https://sosaspeaks.org)*</div>
+🌐 *Writing, music logging & digital archiving at [sosaspeaks.org](https://sosaspeaks.org)*
 
 ---
 
