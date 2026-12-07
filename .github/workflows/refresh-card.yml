@@ -40,7 +40,7 @@ jobs:
           # Swap this for your own deployment if you self-host gh-ascii.
           GH_ASCII_URL: https://gh.crafter.run
           # Optional: ASCII resolution, 40-160 (default 100).
-          # COLS: "120"
+          COLS: "130"
         run: |
           curl -fsSL --retry 3 --retry-delay 5 \
             "$GH_ASCII_URL/$HANDLE?theme=dark${COLS:+&cols=$COLS}" \
