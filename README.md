@@ -53,23 +53,26 @@
 ## ✍️ Featured Articles
 > Long-form essays, political critiques, and legal/historical analyses published on [SosaSpeaks.org](https://sosaspeaks.org)
 
-### 🗞 [From Momentum to Mediocrity: A Campaign That Lost Its Spark](https://sosaspeaks.org/articles/kamalacampaign110424.html)
-*November 4, 2024 · Politics · 15 min read*
+<a href="https://sosaspeaks.org/articles/kamalacampaign110424.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="article-kamala-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="article-kamala-light.svg?v=1" />
+    <img alt="From Momentum to Mediocrity: A Campaign That Lost Its Spark" src="article-kamala-dark.svg?v=1" />
+  </picture>
+</a>
 
-A data-backed audit of Kamala Harris's 106-day presidential run—tracing how early post-dropout enthusiasm stalled as the campaign conceded ground to right-wing framing on border policy, fracking, housing deregulation, and Gaza.
+<a href="https://sosaspeaks.org/articles/bibicongressone081424.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="article-bibi-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="article-bibi-light.svg?v=1" />
+    <img alt="CFC: Netanyahu's Address to Congress" src="article-bibi-dark.svg?v=1" />
+  </picture>
+</a>
 
-> *"Running on a ticket without Joe Biden gives her a chance to distance herself from his extreme pro-Israel position, but she has failed to take a step toward that, despite it hurting her poll numbers."*
-
-### 📰 [CFC: Netanyahu's Address to Congress](https://sosaspeaks.org/articles/bibicongressone081424.html)
-*August 19, 2024 · Politics & History · 20 min read*
-
-A line-by-line Context and Fact Check (CFC) deconstructing Benjamin Netanyahu's July 24, 2024 joint address to Congress—examining rhetorical framing, biblical citations, First Amendment protections around flag burning, and logical fallacies in Western media commentary.
-
-> *"Must they face persecution for being gay by the Palestinian Authority or Hamas, or should they avoid such persecution but do so at the cost of being discriminated against for being a Palestinian?"*
-
-### 🔎 [The Moral Dilemma of Defying Law for One’s Convictions](https://sosaspeaks.org/articles/defyinglaw050124.html)
-*May 1, 2024 · Ethics, History & Politics · 9 min read · Cowritten with peer rawls*
-
-An examination of civil disobedience versus working inside unjust legal systems—weighing Kantian duty and Mill's utilitarianism against the histories of the Black Panther Party, Eugene V. Debs, Edward Snowden, and Elouise Cobell.
-
-> *"Protestors vow more civil disobedience."*
+<a href="https://sosaspeaks.org/articles/defyinglaw050124.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="article-law-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="article-law-light.svg?v=1" />
+    <img alt="The Moral Dilemma of Defying Law for One’s Convictions" src="article-law-dark.svg?v=1" />
+  </picture>
+</a>
