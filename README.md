@@ -55,7 +55,7 @@ A data-backed audit of Kamala Harris's 106-day presidential run—tracing how ea
 
 A line-by-line Context and Fact Check (CFC) deconstructing Benjamin Netanyahu's July 24, 2024 joint address to Congress—examining rhetorical framing, biblical citations, First Amendment protections around flag burning, and logical fallacies in Western media commentary.
 
-> *"Supporting something/someone does not always mean directly fighting side-by-side with such a thing/person – this is quite literally the concept of foreign aid."*
+> *"Must they face persecution for being gay by the Palestinian Authority or Hamas, or should they avoid such persecution but do so at the cost of being discriminated against for being a Palestinian?"*
 
 ### 🔎 [The Moral Dilemma of Defying Law for One’s Convictions](https://sosaspeaks.org/articles/defyinglaw050124.html)
 *May 1, 2024 · Ethics, History & Politics · 9 min read · Cowritten with peer rawls*
