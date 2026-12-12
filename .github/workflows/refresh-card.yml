@@ -53,6 +53,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SOSASPINS_TYPES: "all"
         run: python scripts/generate_sosaspins_svgs.py
 
       - name: Cache-bust README and commit if any SVG changed
