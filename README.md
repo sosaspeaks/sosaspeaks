@@ -7,9 +7,9 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=1797948302" />
-  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=1797948302" />
-  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg?v=1797948302" />
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=1798033912" />
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=1798033912" />
+  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg?v=1798033912" />
 </picture>
 
 > ## “How it is we have so much information, but know so little?”
@@ -30,9 +30,9 @@
 
 <a href="https://sosaspeaks.org/sosaspins.html">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="sosaspins-dark.svg?v=1797948302" />
-    <source media="(prefers-color-scheme: light)" srcset="sosaspins-light.svg?v=1797948302" />
-    <img alt="Recent SosaSpins Album Ratings" src="sosaspins-dark.svg?v=1797948302" />
+    <source media="(prefers-color-scheme: dark)" srcset="sosaspins-dark.svg?v=1798033912" />
+    <source media="(prefers-color-scheme: light)" srcset="sosaspins-light.svg?v=1798033912" />
+    <img alt="Recent SosaSpins Album Ratings" src="sosaspins-dark.svg?v=1798033912" />
   </picture>
 </a>
 
