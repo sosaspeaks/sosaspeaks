@@ -3,10 +3,9 @@ import html
 import os
 import re
 import sys
-import urllib.request
-import xml.etree.ElementTree as ET
-from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+import requests
 
 # Always write SVGs to the repository root (parent of scripts/)
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -16,31 +15,22 @@ OUT_LIGHT = REPO_ROOT / "goodreads-light.svg"
 LIMIT = 4
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
-    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
 
-def get_rss_url() -> str:
+def get_user_id() -> str:
     raw = os.environ.get("GOODREADS_USER_ID", "").strip()
     if not raw or raw == "YOUR_USER_ID_HERE":
         print("ERROR: GOODREADS_USER_ID environment variable is missing.", file=sys.stderr)
         sys.exit(1)
 
-    if raw.startswith("http"):
-        return raw
-
-    match = re.match(r"(\d+)", raw)
+    match = re.search(r"(\d+)", raw)
     if not match:
         print("ERROR: Could not extract numeric Goodreads ID from GOODREADS_USER_ID.", file=sys.stderr)
         sys.exit(1)
-
-    return f"https://www.goodreads.com/review/list_rss/{match.group(1)}?shelf=read"
-
-
-def fetch_bytes(url: str) -> bytes:
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read()
+    return match.group(1)
 
 
 def upgrade_cover_url(url: str) -> str:
@@ -51,59 +41,62 @@ def image_to_data_uri(url: str) -> str:
     if not url:
         return ""
     try:
-        data = fetch_bytes(upgrade_cover_url(url))
-        b64 = base64.b64encode(data).decode("ascii")
-        return f"data:image/jpeg;base64,{b64}"
+        resp = requests.get(upgrade_cover_url(url), headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+        b64 = base64.b64encode(resp.content).decode("ascii")
+        content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0]
+        return f"data:{content_type};base64,{b64}"
     except Exception as e:
         print(f"WARN: Could not fetch cover {url}: {e}", file=sys.stderr)
         return ""
 
 
 def truncate(text: str, max_len: int) -> str:
-    text = text.strip()
+    text = re.sub(r"\s+", " ", text).strip()
     return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
 
 
-def parse_books(rss_url: str) -> list[dict]:
-    print(f"Fetching RSS: {rss_url}")
-    xml_data = fetch_bytes(rss_url)
-    root = ET.fromstring(xml_data)
+def strip_tags(fragment: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def parse_books(user_id: str) -> list[dict]:
+    url = f"https://www.goodreads.com/review/list/{user_id}?shelf=read&sort=date_read&order=d"
+    print(f"Fetching public shelf: {url}")
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.raise_for_status()
+    page = resp.text
+
+    rows = re.findall(r'<tr[^>]*class="[^"]*bookalike review[^"]*"[^>]*>(.*?)</tr>', page, re.S)
     books = []
 
-    for item in root.findall("./channel/item"):
-        title = item.findtext("title") or "Untitled"
-        author = item.findtext("author_name") or "Unknown"
-        rating_str = item.findtext("user_rating") or "0"
-        rating = int(rating_str) if rating_str.isdigit() else 0
-        cover_url = (
-            item.findtext("book_large_image_url")
-            or item.findtext("book_medium_image_url")
-            or item.findtext("book_image_url")
-            or ""
-        )
-        date_read = item.findtext("user_read_at") or item.findtext("pubDate") or ""
+    for row in rows:
+        # Cover image
+        cover_m = re.search(r'<td class="field cover".*?<img[^>]+src="([^"]+)"', row, re.S)
+        cover_url = html.unescape(cover_m.group(1)) if cover_m else ""
+
+        # Title
+        title_m = re.search(r'<td class="field title".*?<a[^>]*>(.*?)</a>', row, re.S)
+        title = strip_tags(title_m.group(1)) if title_m else "Untitled"
+
+        # Author
+        author_m = re.search(r'<td class="field author".*?<a[^>]*>(.*?)</a>', row, re.S)
+        author = strip_tags(author_m.group(1)) if author_m else "Unknown"
+
+        # User rating (count filled stars: class="staticStar p10")
+        rating_td = re.search(r'<td class="field rating"(.*?)</td>', row, re.S)
+        rating = len(re.findall(r'staticStar p10', rating_td.group(1))) if rating_td else 0
 
         books.append(
             {
                 "title": html.escape(truncate(title, 22)),
                 "author": html.escape(truncate(author, 22)),
                 "rating": rating,
-                "cover_url": cover_url,
-                "date_read": date_read,
+                "cover_uri": image_to_data_uri(cover_url),
             }
         )
-
-    def sort_key(b: dict) -> float:
-        try:
-            return parsedate_to_datetime(b["date_read"]).timestamp()
-        except Exception:
-            return 0.0
-
-    books.sort(key=sort_key, reverse=True)
-    books = books[:LIMIT]
-
-    for b in books:
-        b["cover_uri"] = image_to_data_uri(b["cover_url"])
+        if len(books) >= LIMIT:
+            break
 
     print(f"Parsed {len(books)} completed books.")
     return books
@@ -292,8 +285,8 @@ def build_svg(books: list[dict], theme: str) -> str:
 
 
 if __name__ == "__main__":
-    rss_url = get_rss_url()
-    books = parse_books(rss_url)
+    uid = get_user_id()
+    books = parse_books(uid)
     OUT_DARK.write_text(build_svg(books, "dark"), encoding="utf-8")
     OUT_LIGHT.write_text(build_svg(books, "light"), encoding="utf-8")
     print(f"Wrote {OUT_DARK} and {OUT_LIGHT}")
