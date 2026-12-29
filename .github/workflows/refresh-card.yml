@@ -1,10 +1,11 @@
-# gh-ascii + SosaSpins — daily profile card refresh
+# gh-ascii + SosaSpins + Goodreads — daily profile card refresh
 #
-# Refreshes dark_mode.svg / light_mode.svg from gh-ascii and generates
+# Refreshes dark_mode.svg / light_mode.svg from gh-ascii, generates
 # sosaspins-dark.svg / sosaspins-light.svg from Supabase (public.spins),
+# and generates goodreads-dark.svg / goodreads-light.svg from Goodreads RSS,
 # cache-busting ?v=<timestamp> query params in README.md when any SVG changes.
 
-name: Refresh gh-ascii & SosaSpins cards
+name: Refresh gh-ascii, SosaSpins & Goodreads cards
 
 on:
   schedule:
@@ -56,17 +57,22 @@ jobs:
           SOSASPINS_TYPES: "all"
         run: python scripts/generate_sosaspins_svgs.py
 
+      - name: Generate Goodreads SVG widgets
+        env:
+          GOODREADS_USER_ID: ${{ secrets.GOODREADS_USER_ID }}
+        run: python scripts/generate_goodreads_svg.py
+
       - name: Cache-bust README and commit if any SVG changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dark_mode.svg light_mode.svg sosaspins-dark.svg sosaspins-light.svg
+          git add dark_mode.svg light_mode.svg sosaspins-dark.svg sosaspins-light.svg goodreads-dark.svg goodreads-light.svg
           if git diff --cached --quiet; then
             echo "SVGs unchanged — nothing to commit."
           else
             TS=$(date +%s)
-            python -c 'import re, sys; from pathlib import Path; ts = sys.argv[1]; p = Path("README.md"); t = p.read_text(encoding="utf-8"); [t := re.sub(rf"({re.escape(s)})(?:\?v=[^\"\x27\s)]+)?", rf"\1?v={ts}", t) for s in ("dark_mode.svg", "light_mode.svg", "sosaspins-dark.svg", "sosaspins-light.svg")]; p.write_text(t, encoding="utf-8")' "$TS"
+            python -c 'import re, sys; from pathlib import Path; ts = sys.argv[1]; p = Path("README.md"); t = p.read_text(encoding="utf-8"); [t := re.sub(rf"({re.escape(s)})(?:\?v=[^\"\x27\s)]+)?", rf"\1?v={ts}", t) for s in ("dark_mode.svg", "light_mode.svg", "sosaspins-dark.svg", "sosaspins-light.svg", "goodreads-dark.svg", "goodreads-light.svg")]; p.write_text(t, encoding="utf-8")' "$TS"
             git add README.md
-            git commit -m "chore: refresh gh-ascii & SosaSpins cards"
+            git commit -m "chore: refresh gh-ascii, SosaSpins & Goodreads cards"
             git push
           fi
