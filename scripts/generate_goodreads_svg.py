@@ -169,22 +169,36 @@ def upgrade_cover_url(url: str) -> str:
 
 
 def fetch_recent_books(user_id: str, limit: int = CARD_COUNT) -> list[dict[str, Any]]:
+    from playwright.sync_api import sync_playwright
+
     url = (
         f"https://www.goodreads.com/review/list/{user_id}"
         f"?shelf=read&sort=date_read&order=d&view=table&per_page=20"
     )
-    print(f"Fetching public Goodreads shelf: {url}")
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    resp.raise_for_status()
-    page = resp.text
+    print(f"Fetching public Goodreads shelf via Playwright: {url}")
 
-    # Match <tr id="review_123456" ...>...</tr> regardless of class order
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            viewport={"width": 1280, "height": 800},
+            locale="en-US",
+        )
+        page_obj = context.new_page()
+        page_obj.goto(url, wait_until="domcontentloaded", timeout=45000)
+        try:
+            page_obj.wait_for_selector('tr[id^="review_"]', timeout=20000)
+        except Exception:
+            pass
+        page = page_obj.content()
+        browser.close()
+
     rows = re.findall(r'<tr[^>]*id="review_\d+"[^>]*>(.*?)</tr>', page, re.S)
     if not rows:
         title_m = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
         page_title = strip_tags(title_m.group(1)) if title_m else "unknown"
         print(
-            f"Warning: 0 review rows found (HTTP {resp.status_code}, len={len(page)}, title={page_title!r}).",
+            f"Warning: 0 review rows found (len={len(page)}, title={page_title!r}).",
             file=sys.stderr,
         )
         return []
