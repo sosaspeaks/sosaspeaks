@@ -1,62 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="981" height="320" viewBox="0 0 981 320" role="img" aria-label="Recently completed Goodreads books">
   <defs>
-    <linearGradient id="tb-l" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#edf5fc"/>
-        <stop offset="48%" stop-color="#dbe9f6"/>
-        <stop offset="50%" stop-color="#c9dff2"/>
-        <stop offset="100%" stop-color="#e3effa"/>
-        </linearGradient>
-    <linearGradient id="bg-l" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#eef8f5"/>
-        <stop offset="35%" stop-color="#f2f7fc"/>
-        <stop offset="100%" stop-color="#e8f2fa"/>
-        </linearGradient>
-    <linearGradient id="pillBg-l" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="55%" stop-color="#eef5fb"/>
-        <stop offset="100%" stop-color="#dce9f5"/>
-        </linearGradient>
-    <linearGradient id="closeGrad-l" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e36d57"/>
-      <stop offset="50%" stop-color="#c9432a"/>
-      <stop offset="100%" stop-color="#a8321d"/>
+    <linearGradient id="gr_light_outer_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f6f8fa"/>
+      <stop offset="100%" stop-color="#edf4f9"/>
     </linearGradient>
-    <clipPath id="winClip-l">
-      <rect x="0.5" y="0.5" width="879" height="299" rx="8"/>
+    <radialGradient id="gr_light_aurora_em" cx="14%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gr_light_aurora_sky" cx="88%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gr_light_titlebar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f8fd"/>
+      <stop offset="48%" stop-color="#d8e9f7"/>
+      <stop offset="52%" stop-color="#c3dcf0"/>
+      <stop offset="100%" stop-color="#d9eaf8"/>
+    </linearGradient>
+    <linearGradient id="gr_light_close_btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8877d"/>
+      <stop offset="48%" stop-color="#c93e2e"/>
+      <stop offset="52%" stop-color="#a62214"/>
+      <stop offset="100%" stop-color="#c93b2a"/>
+    </linearGradient>
+    <linearGradient id="gr_light_win_btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d4e4f2"/>
+    </linearGradient>
+    <radialGradient id="gr_light_orb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="48%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </radialGradient>
+    <linearGradient id="gr_light_card_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f8fbfe"/>
+      <stop offset="100%" stop-color="#eef5fb"/>
+    </linearGradient>
+    <linearGradient id="gr_light_pill_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e7f1fa"/>
+    </linearGradient>
+    <linearGradient id="gr_light_cover_gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="gr_light_status_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5fb"/>
+      <stop offset="100%" stop-color="#ddebf6"/>
+    </linearGradient>
+    <clipPath id="gr_light_win_clip">
+      <rect x="0.5" y="0.5" width="980" height="319" rx="10"/>
     </clipPath>
+    <clipPath id="gr_light_cov_0"><rect x="87.9" y="63.0" width="86" height="128" rx="5"/></clipPath>
+    <clipPath id="gr_light_cov_1"><rect x="327.6" y="63.0" width="86" height="128" rx="5"/></clipPath>
+    <clipPath id="gr_light_cov_2"><rect x="567.4" y="63.0" width="86" height="128" rx="5"/></clipPath>
+    <clipPath id="gr_light_cov_3"><rect x="807.1" y="63.0" width="86" height="128" rx="5"/></clipPath>
   </defs>
 
-  <g clip-path="url(#winClip-l)">
-    <rect x="0" y="0" width="880" height="300" fill="url(#bg-l)"/>
+  <g clip-path="url(#gr_light_win_clip)">
+    <rect x="0.5" y="0.5" width="980" height="319" rx="10" fill="url(#gr_light_outer_bg)"/>
+    <rect x="0.5" y="0.5" width="980" height="319" fill="url(#gr_light_aurora_em)"/>
+    <rect x="0.5" y="0.5" width="980" height="319" fill="url(#gr_light_aurora_sky)"/>
 
-    <rect x="0" y="0" width="880" height="32" fill="url(#tb-l)"/>
-    <line x1="0" y1="32" x2="880" y2="32" stroke="#98b8d6" stroke-width="1"/>
+    <rect x="0.5" y="0.5" width="980" height="36" fill="url(#gr_light_titlebar)"/>
+    <line x1="1" y1="36.5" x2="980" y2="36.5" stroke="#a4c2dc" stroke-width="1"/>
+    <line x1="8" y1="1.5" x2="973" y2="1.5" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
 
-    <circle cx="20" cy="16" r="6.5" fill="#0e8a6b"/>
-    <circle cx="20" cy="16" r="2" fill="#ffffff" opacity="0.85"/>
+    <circle cx="22" cy="18.5" r="7.5" fill="url(#gr_light_orb)" stroke="rgba(255,255,255,0.65)" stroke-width="0.8"/>
+    <circle cx="22" cy="18.5" r="2.2" fill="#ffffff" fill-opacity="0.9"/>
 
-    <text x="34" y="20" fill="#1f2d3d" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="600">
-      Goodreads — Recently Completed
-    </text>
+    <text x="38" y="22.5" fill="#064e3b" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="12.2" font-weight="700" letter-spacing="1.1">RECENTLY COMPLETED BOOKS</text>
+    <text x="260" y="22.2" fill="#475569" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.5">· latest 0 reads</text>
 
-    <rect x="778" y="7" width="22" height="18" rx="4" fill="#eef5fb" stroke="#a3bed8" stroke-width="1"/>
-    <line x1="784" y1="19" x2="794" y2="19" stroke="#3b5268" stroke-width="1.6"/>
+    <rect x="866" y="9" width="24" height="18" rx="4" fill="url(#gr_light_win_btn)" stroke="#90b0cc" stroke-width="0.9"/>
+    <line x1="874" y1="20" x2="882" y2="20" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="895" y="9" width="24" height="18" rx="4" fill="url(#gr_light_win_btn)" stroke="#90b0cc" stroke-width="0.9"/>
+    <rect x="903" y="14" width="8" height="7" fill="none" stroke="#334155" stroke-width="1.2"/>
+    <rect x="924" y="9" width="38" height="18" rx="9" fill="url(#gr_light_close_btn)" stroke="#7c1a10" stroke-width="0.9"/>
+    <line x1="939.5" y1="14.5" x2="946.5" y2="21.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="946.5" y1="14.5" x2="939.5" y2="21.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
 
-    <rect x="805" y="7" width="22" height="18" rx="4" fill="#eef5fb" stroke="#a3bed8" stroke-width="1"/>
-    <rect x="811" y="12" width="10" height="8" rx="1" fill="none" stroke="#3b5268" stroke-width="1.4"/>
+    <g>
+      <rect x="18.0" y="50" width="225.75" height="230" rx="9" fill="url(#gr_light_card_bg)" stroke="#c8dae9" stroke-width="1"/>
+      <line x1="26.0" y1="51" x2="235.8" y2="51" stroke="rgba(255,255,255,0.95)" stroke-width="1"/>
+      <rect x="86.9" y="62.0" width="88" height="130" rx="6" fill="none" stroke="#c2d4e4" stroke-width="1"/>
+      <image x="87.9" y="63.0" width="86" height="128" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACAAFYDASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAYFBwMI/8QAMRAAAQEHAgMGBwADAAAAAAAAAAIBAwQFBjazB3QREoMTFhchMVYUFWaVpdHiIzJB/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAQBAwL/xAArEQABAgMFBwUBAAAAAAAAAAAAAQIDEUEEMTRysRIUIURSgsFRYZKh0TL/2gAMAwEAAhEDEQA/APpAAFJMAAAAAAAAAAAAAAACe1AmsZI6Rj5hL33YxTns+RfKxXDi8Sxvk1jWejWlCSWq1gzTo5kBbia2uVtniOaslRq6Du3WXvr8S5/Zk0o6rKp5BCzbvl8N8Rz/AOL5a5Xy8q1J9fLj/rx9DoZJaU2DK+tmWZLiTOszUjtZN0lRy/06it9/dR3brL31+Jc/sd26y99fiXP7K0GyO+5w/V3yd+kl3brL31+Jc/sd26y99fiXP7K0CQ3OH6u+Tv0h5vK6ylUpjZh327X4Vw8f8nytynn5Utbw48W8OPAp6ci30fT0ri4lfO/fwjl68VwYzmUpDGtbwZ5M82nlV1pzrYRGNQpG05LsIfGkyp4hQ0hx9lqrKVVVa+6qawANLgSWq1gzTo5kFaSWq1gzTo5kBbiS3YaJlXQrSS0psGV9bMsrSS0psGV9bMsVD8SzK7VpWgAFYAABk1dac62ERjUKRtOS7CHxpFXWnOthEY1CkbTkuwh8aRUk5nt8msAAVgktVrBmnRzIK0ktVrBmnRzIC3Eluw0TKuhWklpTYMr62ZZWklpTYMr62ZYqH4lmV2rStAAKwAADJq6051sIjGoUjacl2EPjSKutOdbCIxqFI2nJdhD40ipJzPb5NYAArBJarWDNOjmQVpJarWDNOjmQFuJLdhomVdCtJLSmwZX1syytJLSmwZX1syxUPxLMrtWlaAAVgAAGTV1pzrYRGNQpG05LsIfGkVdac62ERjUKRtOS7CHxpFSTme3yawABWCS1WsGadHMgrSS1WsGadHMgLcSW7DRMq6FaSWlNgyvrZllaSWlNgyvrZliofiWZXatK0AArAAAMmrrTnWwiMahSNpyXYQ+NIq6051sIjGoUjacl2EPjSKknM9vk1gACsElqtYM06OZBWkxqXBxMfRMyhoSHfRD9fZcrp0hq1K4PUNbwYzzb5Ma0LcS21FWzxETpXQpyS0psGV9bMseIX0lVv27+jDompomm6YgpVF0tU637jtOZTqAa1LeZ4pTODWtY30az/hk+JM61wljtdPgiOotVb+HSQSXiF9JVb9u/oeIX0lVv27+jZoUb7B6vpStBJeIX0lVv27+h4hfSVW/bv6E0G+wer6U16utOdbCIxqFI2nJdhD40k1Pa0eTOSTCAc0pVSXsTDPXKGrl7WJYpSGsZx4K9PMp6WcvIemZQ5fO1unruCcIWhbGsUlTHbGNY1jfRrDKnOFFbEtG0zimz5NQAGl4AAAAAAAAAAAAAAAAAB//Z" preserveAspectRatio="xMidYMid slice" clip-path="url(#gr_light_cov_0)"/>
+      <path d="M 87.9 63.0 H 173.9 V 101.0 Q 130.9 115.0 87.9 97.0 Z" fill="url(#gr_light_cover_gloss)" clip-path="url(#gr_light_cov_0)"/>
+      <rect x="71.9" y="201.0" width="118" height="21" rx="10.5" fill="url(#gr_light_pill_bg)" stroke="#b5cde2" stroke-width="1"/>
+      <line x1="81.9" y1="202.0" x2="179.9" y2="202.0" stroke="rgba(255,255,255,0.95)" stroke-width="0.9"/>
+      <polygon points="86.38,205.80 87.87,209.54 91.89,209.81 88.80,212.39 89.78,216.29 86.38,214.15 82.97,216.29 83.95,212.39 80.86,209.81 84.88,209.54" fill="#d0dce8"/>
+      <polygon points="99.78,205.80 101.27,209.54 105.29,209.81 102.20,212.39 103.18,216.29 99.78,214.15 96.37,216.29 97.35,212.39 94.26,209.81 98.28,209.54" fill="#d0dce8"/>
+      <polygon points="113.17,205.80 114.67,209.54 118.69,209.81 115.60,212.39 116.58,216.29 113.17,214.15 109.77,216.29 110.75,212.39 107.66,209.81 111.68,209.54" fill="#d0dce8"/>
+      <polygon points="126.58,205.80 128.07,209.54 132.09,209.81 129.00,212.39 129.98,216.29 126.58,214.15 123.17,216.29 124.15,212.39 121.06,209.81 125.08,209.54" fill="#d0dce8"/>
+      <polygon points="139.97,205.80 141.47,209.54 145.49,209.81 142.40,212.39 143.38,216.29 139.97,214.15 136.57,216.29 137.55,212.39 134.46,209.81 138.48,209.54" fill="#d0dce8"/>
+      <text x="178.9" y="215.3" text-anchor="end" fill="#92400e" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">—</text>
+      <text x="30.0" y="240.0" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700">Awaiting Book</text>
+      <text x="30.0" y="257.0" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.2" font-weight="500">goodreads.com</text>
+      <text x="30.0" y="269.0" fill="#64748b" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="9.8">Goodreads</text>
+    </g>
+    <g>
+      <rect x="257.8" y="50" width="225.75" height="230" rx="9" fill="url(#gr_light_card_bg)" stroke="#c8dae9" stroke-width="1"/>
+      <line x1="265.8" y1="51" x2="475.5" y2="51" stroke="rgba(255,255,255,0.95)" stroke-width="1"/>
+      <rect x="326.6" y="62.0" width="88" height="130" rx="6" fill="none" stroke="#c2d4e4" stroke-width="1"/>
+      <image x="327.6" y="63.0" width="86" height="128" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACAAFYDASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAYFBwMI/8QAMRAAAQEHAgMGBwADAAAAAAAAAAIBAwQFBjazB3QREoMTFhchMVYUFWaVpdHiIzJB/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAQBAwL/xAArEQABAgMFBwUBAAAAAAAAAAAAAQIDEUEEMTRysRIUIURSgsFRYZKh0TL/2gAMAwEAAhEDEQA/APpAAFJMAAAAAAAAAAAAAAACe1AmsZI6Rj5hL33YxTns+RfKxXDi8Sxvk1jWejWlCSWq1gzTo5kBbia2uVtniOaslRq6Du3WXvr8S5/Zk0o6rKp5BCzbvl8N8Rz/AOL5a5Xy8q1J9fLj/rx9DoZJaU2DK+tmWZLiTOszUjtZN0lRy/06it9/dR3brL31+Jc/sd26y99fiXP7K0GyO+5w/V3yd+kl3brL31+Jc/sd26y99fiXP7K0CQ3OH6u+Tv0h5vK6ylUpjZh327X4Vw8f8nytynn5Utbw48W8OPAp6ci30fT0ri4lfO/fwjl68VwYzmUpDGtbwZ5M82nlV1pzrYRGNQpG05LsIfGkyp4hQ0hx9lqrKVVVa+6qawANLgSWq1gzTo5kFaSWq1gzTo5kBbiS3YaJlXQrSS0psGV9bMsrSS0psGV9bMsVD8SzK7VpWgAFYAABk1dac62ERjUKRtOS7CHxpFXWnOthEY1CkbTkuwh8aRUk5nt8msAAVgktVrBmnRzIK0ktVrBmnRzIC3Eluw0TKuhWklpTYMr62ZZWklpTYMr62ZYqH4lmV2rStAAKwAADJq6051sIjGoUjacl2EPjSKutOdbCIxqFI2nJdhD40ipJzPb5NYAArBJarWDNOjmQVpJarWDNOjmQFuJLdhomVdCtJLSmwZX1syytJLSmwZX1syxUPxLMrtWlaAAVgAAGTV1pzrYRGNQpG05LsIfGkVdac62ERjUKRtOS7CHxpFSTme3yawABWCS1WsGadHMgrSS1WsGadHMgLcSW7DRMq6FaSWlNgyvrZllaSWlNgyvrZliofiWZXatK0AArAAAMmrrTnWwiMahSNpyXYQ+NIq6051sIjGoUjacl2EPjSKknM9vk1gACsElqtYM06OZBWkxqXBxMfRMyhoSHfRD9fZcrp0hq1K4PUNbwYzzb5Ma0LcS21FWzxETpXQpyS0psGV9bMseIX0lVv27+jDompomm6YgpVF0tU637jtOZTqAa1LeZ4pTODWtY30az/hk+JM61wljtdPgiOotVb+HSQSXiF9JVb9u/oeIX0lVv27+jZoUb7B6vpStBJeIX0lVv27+h4hfSVW/bv6E0G+wer6U16utOdbCIxqFI2nJdhD40k1Pa0eTOSTCAc0pVSXsTDPXKGrl7WJYpSGsZx4K9PMp6WcvIemZQ5fO1unruCcIWhbGsUlTHbGNY1jfRrDKnOFFbEtG0zimz5NQAGl4AAAAAAAAAAAAAAAAAB//Z" preserveAspectRatio="xMidYMid slice" clip-path="url(#gr_light_cov_1)"/>
+      <path d="M 327.6 63.0 H 413.6 V 101.0 Q 370.6 115.0 327.6 97.0 Z" fill="url(#gr_light_cover_gloss)" clip-path="url(#gr_light_cov_1)"/>
+      <rect x="311.6" y="201.0" width="118" height="21" rx="10.5" fill="url(#gr_light_pill_bg)" stroke="#b5cde2" stroke-width="1"/>
+      <line x1="321.6" y1="202.0" x2="419.6" y2="202.0" stroke="rgba(255,255,255,0.95)" stroke-width="0.9"/>
+      <polygon points="326.12,205.80 327.62,209.54 331.64,209.81 328.55,212.39 329.53,216.29 326.12,214.15 322.72,216.29 323.70,212.39 320.61,209.81 324.63,209.54" fill="#d0dce8"/>
+      <polygon points="339.52,205.80 341.02,209.54 345.04,209.81 341.95,212.39 342.93,216.29 339.52,214.15 336.12,216.29 337.10,212.39 334.01,209.81 338.03,209.54" fill="#d0dce8"/>
+      <polygon points="352.93,205.80 354.42,209.54 358.44,209.81 355.35,212.39 356.33,216.29 352.93,214.15 349.52,216.29 350.50,212.39 347.41,209.81 351.43,209.54" fill="#d0dce8"/>
+      <polygon points="366.32,205.80 367.82,209.54 371.84,209.81 368.75,212.39 369.73,216.29 366.32,214.15 362.92,216.29 363.90,212.39 360.81,209.81 364.83,209.54" fill="#d0dce8"/>
+      <polygon points="379.73,205.80 381.22,209.54 385.24,209.81 382.15,212.39 383.13,216.29 379.73,214.15 376.32,216.29 377.30,212.39 374.21,209.81 378.23,209.54" fill="#d0dce8"/>
+      <text x="418.6" y="215.3" text-anchor="end" fill="#92400e" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">—</text>
+      <text x="269.8" y="240.0" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700">Awaiting Book</text>
+      <text x="269.8" y="257.0" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.2" font-weight="500">goodreads.com</text>
+      <text x="269.8" y="269.0" fill="#64748b" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="9.8">Goodreads</text>
+    </g>
+    <g>
+      <rect x="497.5" y="50" width="225.75" height="230" rx="9" fill="url(#gr_light_card_bg)" stroke="#c8dae9" stroke-width="1"/>
+      <line x1="505.5" y1="51" x2="715.2" y2="51" stroke="rgba(255,255,255,0.95)" stroke-width="1"/>
+      <rect x="566.4" y="62.0" width="88" height="130" rx="6" fill="none" stroke="#c2d4e4" stroke-width="1"/>
+      <image x="567.4" y="63.0" width="86" height="128" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACAAFYDASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAYFBwMI/8QAMRAAAQEHAgMGBwADAAAAAAAAAAIBAwQFBjazB3QREoMTFhchMVYUFWaVpdHiIzJB/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAQBAwL/xAArEQABAgMFBwUBAAAAAAAAAAAAAQIDEUEEMTRysRIUIURSgsFRYZKh0TL/2gAMAwEAAhEDEQA/APpAAFJMAAAAAAAAAAAAAAACe1AmsZI6Rj5hL33YxTns+RfKxXDi8Sxvk1jWejWlCSWq1gzTo5kBbia2uVtniOaslRq6Du3WXvr8S5/Zk0o6rKp5BCzbvl8N8Rz/AOL5a5Xy8q1J9fLj/rx9DoZJaU2DK+tmWZLiTOszUjtZN0lRy/06it9/dR3brL31+Jc/sd26y99fiXP7K0GyO+5w/V3yd+kl3brL31+Jc/sd26y99fiXP7K0CQ3OH6u+Tv0h5vK6ylUpjZh327X4Vw8f8nytynn5Utbw48W8OPAp6ci30fT0ri4lfO/fwjl68VwYzmUpDGtbwZ5M82nlV1pzrYRGNQpG05LsIfGkyp4hQ0hx9lqrKVVVa+6qawANLgSWq1gzTo5kFaSWq1gzTo5kBbiS3YaJlXQrSS0psGV9bMsrSS0psGV9bMsVD8SzK7VpWgAFYAABk1dac62ERjUKRtOS7CHxpFXWnOthEY1CkbTkuwh8aRUk5nt8msAAVgktVrBmnRzIK0ktVrBmnRzIC3Eluw0TKuhWklpTYMr62ZZWklpTYMr62ZYqH4lmV2rStAAKwAADJq6051sIjGoUjacl2EPjSKutOdbCIxqFI2nJdhD40ipJzPb5NYAArBJarWDNOjmQVpJarWDNOjmQFuJLdhomVdCtJLSmwZX1syytJLSmwZX1syxUPxLMrtWlaAAVgAAGTV1pzrYRGNQpG05LsIfGkVdac62ERjUKRtOS7CHxpFSTme3yawABWCS1WsGadHMgrSS1WsGadHMgLcSW7DRMq6FaSWlNgyvrZllaSWlNgyvrZliofiWZXatK0AArAAAMmrrTnWwiMahSNpyXYQ+NIq6051sIjGoUjacl2EPjSKknM9vk1gACsElqtYM06OZBWkxqXBxMfRMyhoSHfRD9fZcrp0hq1K4PUNbwYzzb5Ma0LcS21FWzxETpXQpyS0psGV9bMseIX0lVv27+jDompomm6YgpVF0tU637jtOZTqAa1LeZ4pTODWtY30az/hk+JM61wljtdPgiOotVb+HSQSXiF9JVb9u/oeIX0lVv27+jZoUb7B6vpStBJeIX0lVv27+h4hfSVW/bv6E0G+wer6U16utOdbCIxqFI2nJdhD40k1Pa0eTOSTCAc0pVSXsTDPXKGrl7WJYpSGsZx4K9PMp6WcvIemZQ5fO1unruCcIWhbGsUlTHbGNY1jfRrDKnOFFbEtG0zimz5NQAGl4AAAAAAAAAAAAAAAAAB//Z" preserveAspectRatio="xMidYMid slice" clip-path="url(#gr_light_cov_2)"/>
+      <path d="M 567.4 63.0 H 653.4 V 101.0 Q 610.4 115.0 567.4 97.0 Z" fill="url(#gr_light_cover_gloss)" clip-path="url(#gr_light_cov_2)"/>
+      <rect x="551.4" y="201.0" width="118" height="21" rx="10.5" fill="url(#gr_light_pill_bg)" stroke="#b5cde2" stroke-width="1"/>
+      <line x1="561.4" y1="202.0" x2="659.4" y2="202.0" stroke="rgba(255,255,255,0.95)" stroke-width="0.9"/>
+      <polygon points="565.88,205.80 567.37,209.54 571.39,209.81 568.30,212.39 569.28,216.29 565.88,214.15 562.47,216.29 563.45,212.39 560.36,209.81 564.38,209.54" fill="#d0dce8"/>
+      <polygon points="579.27,205.80 580.77,209.54 584.79,209.81 581.70,212.39 582.68,216.29 579.27,214.15 575.87,216.29 576.85,212.39 573.76,209.81 577.78,209.54" fill="#d0dce8"/>
+      <polygon points="592.67,205.80 594.17,209.54 598.19,209.81 595.10,212.39 596.08,216.29 592.67,214.15 589.27,216.29 590.25,212.39 587.16,209.81 591.18,209.54" fill="#d0dce8"/>
+      <polygon points="606.08,205.80 607.57,209.54 611.59,209.81 608.50,212.39 609.48,216.29 606.08,214.15 602.67,216.29 603.65,212.39 600.56,209.81 604.58,209.54" fill="#d0dce8"/>
+      <polygon points="619.48,205.80 620.97,209.54 624.99,209.81 621.90,212.39 622.88,216.29 619.48,214.15 616.07,216.29 617.05,212.39 613.96,209.81 617.98,209.54" fill="#d0dce8"/>
+      <text x="658.4" y="215.3" text-anchor="end" fill="#92400e" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">—</text>
+      <text x="509.5" y="240.0" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700">Awaiting Book</text>
+      <text x="509.5" y="257.0" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.2" font-weight="500">goodreads.com</text>
+      <text x="509.5" y="269.0" fill="#64748b" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="9.8">Goodreads</text>
+    </g>
+    <g>
+      <rect x="737.2" y="50" width="225.75" height="230" rx="9" fill="url(#gr_light_card_bg)" stroke="#c8dae9" stroke-width="1"/>
+      <line x1="745.2" y1="51" x2="955.0" y2="51" stroke="rgba(255,255,255,0.95)" stroke-width="1"/>
+      <rect x="806.1" y="62.0" width="88" height="130" rx="6" fill="none" stroke="#c2d4e4" stroke-width="1"/>
+      <image x="807.1" y="63.0" width="86" height="128" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACAAFYDASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAYFBwMI/8QAMRAAAQEHAgMGBwADAAAAAAAAAAIBAwQFBjazB3QREoMTFhchMVYUFWaVpdHiIzJB/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAQBAwL/xAArEQABAgMFBwUBAAAAAAAAAAAAAQIDEUEEMTRysRIUIURSgsFRYZKh0TL/2gAMAwEAAhEDEQA/APpAAFJMAAAAAAAAAAAAAAACe1AmsZI6Rj5hL33YxTns+RfKxXDi8Sxvk1jWejWlCSWq1gzTo5kBbia2uVtniOaslRq6Du3WXvr8S5/Zk0o6rKp5BCzbvl8N8Rz/AOL5a5Xy8q1J9fLj/rx9DoZJaU2DK+tmWZLiTOszUjtZN0lRy/06it9/dR3brL31+Jc/sd26y99fiXP7K0GyO+5w/V3yd+kl3brL31+Jc/sd26y99fiXP7K0CQ3OH6u+Tv0h5vK6ylUpjZh327X4Vw8f8nytynn5Utbw48W8OPAp6ci30fT0ri4lfO/fwjl68VwYzmUpDGtbwZ5M82nlV1pzrYRGNQpG05LsIfGkyp4hQ0hx9lqrKVVVa+6qawANLgSWq1gzTo5kFaSWq1gzTo5kBbiS3YaJlXQrSS0psGV9bMsrSS0psGV9bMsVD8SzK7VpWgAFYAABk1dac62ERjUKRtOS7CHxpFXWnOthEY1CkbTkuwh8aRUk5nt8msAAVgktVrBmnRzIK0ktVrBmnRzIC3Eluw0TKuhWklpTYMr62ZZWklpTYMr62ZYqH4lmV2rStAAKwAADJq6051sIjGoUjacl2EPjSKutOdbCIxqFI2nJdhD40ipJzPb5NYAArBJarWDNOjmQVpJarWDNOjmQFuJLdhomVdCtJLSmwZX1syytJLSmwZX1syxUPxLMrtWlaAAVgAAGTV1pzrYRGNQpG05LsIfGkVdac62ERjUKRtOS7CHxpFSTme3yawABWCS1WsGadHMgrSS1WsGadHMgLcSW7DRMq6FaSWlNgyvrZllaSWlNgyvrZliofiWZXatK0AArAAAMmrrTnWwiMahSNpyXYQ+NIq6051sIjGoUjacl2EPjSKknM9vk1gACsElqtYM06OZBWkxqXBxMfRMyhoSHfRD9fZcrp0hq1K4PUNbwYzzb5Ma0LcS21FWzxETpXQpyS0psGV9bMseIX0lVv27+jDompomm6YgpVF0tU637jtOZTqAa1LeZ4pTODWtY30az/hk+JM61wljtdPgiOotVb+HSQSXiF9JVb9u/oeIX0lVv27+jZoUb7B6vpStBJeIX0lVv27+h4hfSVW/bv6E0G+wer6U16utOdbCIxqFI2nJdhD40k1Pa0eTOSTCAc0pVSXsTDPXKGrl7WJYpSGsZx4K9PMp6WcvIemZQ5fO1unruCcIWhbGsUlTHbGNY1jfRrDKnOFFbEtG0zimz5NQAGl4AAAAAAAAAAAAAAAAAB//Z" preserveAspectRatio="xMidYMid slice" clip-path="url(#gr_light_cov_3)"/>
+      <path d="M 807.1 63.0 H 893.1 V 101.0 Q 850.1 115.0 807.1 97.0 Z" fill="url(#gr_light_cover_gloss)" clip-path="url(#gr_light_cov_3)"/>
+      <rect x="791.1" y="201.0" width="118" height="21" rx="10.5" fill="url(#gr_light_pill_bg)" stroke="#b5cde2" stroke-width="1"/>
+      <line x1="801.1" y1="202.0" x2="899.1" y2="202.0" stroke="rgba(255,255,255,0.95)" stroke-width="0.9"/>
+      <polygon points="805.62,205.80 807.12,209.54 811.14,209.81 808.05,212.39 809.03,216.29 805.62,214.15 802.22,216.29 803.20,212.39 800.11,209.81 804.13,209.54" fill="#d0dce8"/>
+      <polygon points="819.02,205.80 820.52,209.54 824.54,209.81 821.45,212.39 822.43,216.29 819.02,214.15 815.62,216.29 816.60,212.39 813.51,209.81 817.53,209.54" fill="#d0dce8"/>
+      <polygon points="832.42,205.80 833.92,209.54 837.94,209.81 834.85,212.39 835.83,216.29 832.42,214.15 829.02,216.29 830.00,212.39 826.91,209.81 830.93,209.54" fill="#d0dce8"/>
+      <polygon points="845.83,205.80 847.32,209.54 851.34,209.81 848.25,212.39 849.23,216.29 845.83,214.15 842.42,216.29 843.40,212.39 840.31,209.81 844.33,209.54" fill="#d0dce8"/>
+      <polygon points="859.23,205.80 860.72,209.54 864.74,209.81 861.65,212.39 862.63,216.29 859.23,214.15 855.82,216.29 856.80,212.39 853.71,209.81 857.73,209.54" fill="#d0dce8"/>
+      <text x="898.1" y="215.3" text-anchor="end" fill="#92400e" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">—</text>
+      <text x="749.2" y="240.0" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="700">Awaiting Book</text>
+      <text x="749.2" y="257.0" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.2" font-weight="500">goodreads.com</text>
+      <text x="749.2" y="269.0" fill="#64748b" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="9.8">Goodreads</text>
+    </g>
 
-    <rect x="832" y="7" width="34" height="18" rx="4" fill="url(#closeGrad-l)" stroke="#7d2515" stroke-width="1"/>
-    <path d="M845 12.5 L853 19.5 M853 12.5 L845 19.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-
-    
-
-    <line x1="0" y1="276" x2="880" y2="276" stroke="#c6d9ea" stroke-width="1"/>
-    <circle cx="18" cy="288" r="3.5" fill="#0e8a6b"/>
-    <text x="28" y="291.5" fill="#5b7083" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">
-      shelf: read · 0 books synced
-    </text>
+    <rect x="0.5" y="293" width="980" height="27" fill="url(#gr_light_status_bg)"/>
+    <line x1="1" y1="292.5" x2="980" y2="292.5" stroke="#bfd4e6" stroke-width="1"/>
+    <circle cx="20" cy="306.5" r="3.2" fill="#059669"/>
+    <text x="30" y="310.2" fill="#475569" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10">SYNCED FROM GOODREADS · UPDATED DEC 29, 2026</text>
+    <text x="963" y="310.2" text-anchor="end" fill="#047857" font-family="'Consolas', 'Menlo', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700">goodreads.com/user/show/186650794 ↗</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="879" height="299" rx="8"
-        fill="none" stroke="#98b8d6" stroke-width="1.2"/>
+  <rect x="0.5" y="0.5" width="980" height="319" rx="10" fill="none" stroke="#b6cce0" stroke-width="1"/>
 </svg>
