@@ -5,23 +5,36 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-# Always resolve output paths to the repository root (parent of scripts/)
+# Always write SVGs to the repository root (parent of scripts/)
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DARK = REPO_ROOT / "goodreads-dark.svg"
 OUT_LIGHT = REPO_ROOT / "goodreads-light.svg"
 
 LIMIT = 4
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SosaSpeaksProfileWidget/1.0)"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+}
 
 
-def get_user_id() -> str:
-    uid = os.environ.get("GOODREADS_USER_ID", "").strip()
-    if not uid or uid == "YOUR_USER_ID_HERE":
+def get_rss_url() -> str:
+    raw = os.environ.get("GOODREADS_USER_ID", "").strip()
+    if not raw or raw == "YOUR_USER_ID_HERE":
         print("ERROR: GOODREADS_USER_ID environment variable is missing.", file=sys.stderr)
         sys.exit(1)
-    return uid
+
+    if raw.startswith("http"):
+        return raw
+
+    match = re.match(r"(\d+)", raw)
+    if not match:
+        print("ERROR: Could not extract numeric Goodreads ID from GOODREADS_USER_ID.", file=sys.stderr)
+        sys.exit(1)
+
+    return f"https://www.goodreads.com/review/list_rss/{match.group(1)}?shelf=read"
 
 
 def fetch_bytes(url: str) -> bytes:
@@ -31,7 +44,6 @@ def fetch_bytes(url: str) -> bytes:
 
 
 def upgrade_cover_url(url: str) -> str:
-    # Bump small Goodreads thumbnails (_SX50_, _SY75_, etc.) to higher resolution
     return re.sub(r"\._S[XY]\d+_\.", "._SY318_.", url)
 
 
@@ -52,11 +64,7 @@ def truncate(text: str, max_len: int) -> str:
     return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
 
 
-def parse_books(user_id: str) -> list[dict]:
-    rss_url = (
-        f"https://www.goodreads.com/review/list_rss/{user_id}"
-        f"?shelf=read&sort=date_read&order=d"
-    )
+def parse_books(rss_url: str) -> list[dict]:
     print(f"Fetching RSS: {rss_url}")
     xml_data = fetch_bytes(rss_url)
     root = ET.fromstring(xml_data)
@@ -73,17 +81,29 @@ def parse_books(user_id: str) -> list[dict]:
             or item.findtext("book_image_url")
             or ""
         )
+        date_read = item.findtext("user_read_at") or item.findtext("pubDate") or ""
 
         books.append(
             {
                 "title": html.escape(truncate(title, 22)),
                 "author": html.escape(truncate(author, 22)),
                 "rating": rating,
-                "cover_uri": image_to_data_uri(cover_url),
+                "cover_url": cover_url,
+                "date_read": date_read,
             }
         )
-        if len(books) >= LIMIT:
-            break
+
+    def sort_key(b: dict) -> float:
+        try:
+            return parsedate_to_datetime(b["date_read"]).timestamp()
+        except Exception:
+            return 0.0
+
+    books.sort(key=sort_key, reverse=True)
+    books = books[:LIMIT]
+
+    for b in books:
+        b["cover_uri"] = image_to_data_uri(b["cover_url"])
 
     print(f"Parsed {len(books)} completed books.")
     return books
@@ -118,7 +138,6 @@ def build_svg(books: list[dict], theme: str) -> str:
 
     width, height = 880, 300
     outer_border = "#2d4356" if is_dark else "#98b8d6"
-    inner_border = "#1e2e3d" if is_dark else "#d0dfec"
     card_bg = "#131c26" if is_dark else "#f8fbff"
     card_border = "#283b4e" if is_dark else "#d4e3f0"
     text_main = "#e8f1fa" if is_dark else "#1f2d3d"
@@ -126,7 +145,6 @@ def build_svg(books: list[dict], theme: str) -> str:
     orb_fill = "#19a974" if is_dark else "#0e8a6b"
     status_border = "#24374a" if is_dark else "#c6d9ea"
 
-    # Layout for 4 cards
     card_w = 196
     card_h = 212
     gap = 16
@@ -138,7 +156,6 @@ def build_svg(books: list[dict], theme: str) -> str:
         cx = start_x + i * (card_w + gap)
         cy = start_y
 
-        # Vertical book cover (2:3 aspect ratio) centered inside card
         cov_w, cov_h = 92, 138
         cov_x = cx + (card_w - cov_w) / 2
         cov_y = cy + 16
@@ -238,23 +255,18 @@ def build_svg(books: list[dict], theme: str) -> str:
   </defs>
 
   <g clip-path="url(#winClip-{uid})">
-    <!-- Body -->
     <rect x="0" y="0" width="{width}" height="{height}" fill="url(#bg-{uid})"/>
 
-    <!-- Title Bar -->
     <rect x="0" y="0" width="{width}" height="32" fill="url(#tb-{uid})"/>
     <line x1="0" y1="32" x2="{width}" y2="32" stroke="{outer_border}" stroke-width="1"/>
 
-    <!-- Left Green Aero Orb -->
     <circle cx="20" cy="16" r="6.5" fill="{orb_fill}"/>
     <circle cx="20" cy="16" r="2" fill="#ffffff" opacity="0.85"/>
 
-    <!-- Window Title -->
     <text x="34" y="20" fill="{text_main}" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="600">
       Goodreads — Recently Completed
     </text>
 
-    <!-- Aero Window Controls (Min / Max / Close) -->
     <rect x="{width - 102}" y="7" width="22" height="18" rx="4" fill="{btn_bg}" stroke="{btn_stroke}" stroke-width="1"/>
     <line x1="{width - 96}" y1="19" x2="{width - 86}" y2="19" stroke="{btn_icon}" stroke-width="1.6"/>
 
@@ -264,10 +276,8 @@ def build_svg(books: list[dict], theme: str) -> str:
     <rect x="{width - 48}" y="7" width="34" height="18" rx="4" fill="url(#closeGrad-{uid})" stroke="#7d2515" stroke-width="1"/>
     <path d="M{width - 35} 12.5 L{width - 27} 19.5 M{width - 27} 12.5 L{width - 35} 19.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
 
-    <!-- Cards -->
     {''.join(cards_svg)}
 
-    <!-- Bottom Status Bar -->
     <line x1="0" y1="{height - 24}" x2="{width}" y2="{height - 24}" stroke="{status_border}" stroke-width="1"/>
     <circle cx="18" cy="{height - 12}" r="3.5" fill="{orb_fill}"/>
     <text x="28" y="{height - 8.5}" fill="{text_sub}" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">
@@ -275,7 +285,6 @@ def build_svg(books: list[dict], theme: str) -> str:
     </text>
   </g>
 
-  <!-- Outer Window Frame -->
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8"
         fill="none" stroke="{outer_border}" stroke-width="1.2"/>
 </svg>
@@ -283,8 +292,8 @@ def build_svg(books: list[dict], theme: str) -> str:
 
 
 if __name__ == "__main__":
-    uid = get_user_id()
-    books = parse_books(uid)
+    rss_url = get_rss_url()
+    books = parse_books(rss_url)
     OUT_DARK.write_text(build_svg(books, "dark"), encoding="utf-8")
     OUT_LIGHT.write_text(build_svg(books, "light"), encoding="utf-8")
     print(f"Wrote {OUT_DARK} and {OUT_LIGHT}")
