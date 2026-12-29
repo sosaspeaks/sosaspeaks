@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300">
+  <defs>
+    <linearGradient id="tb-d" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#223447"/>
+        <stop offset="48%" stop-color="#192836"/>
+        <stop offset="50%" stop-color="#131f2b"/>
+        <stop offset="100%" stop-color="#1a2938"/>
+        </linearGradient>
+    <linearGradient id="bg-d" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#101820"/>
+        <stop offset="100%" stop-color="#0b1117"/>
+        </linearGradient>
+    <linearGradient id="pillBg-d" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#253647"/>
+        <stop offset="50%" stop-color="#1a2735"/>
+        <stop offset="100%" stop-color="#1f2f3f"/>
+        </linearGradient>
+    <linearGradient id="closeGrad-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e36d57"/>
+      <stop offset="50%" stop-color="#c9432a"/>
+      <stop offset="100%" stop-color="#a8321d"/>
+    </linearGradient>
+    <clipPath id="winClip-d">
+      <rect x="0.5" y="0.5" width="879" height="299" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#winClip-d)">
+    <rect x="0" y="0" width="880" height="300" fill="url(#bg-d)"/>
+
+    <rect x="0" y="0" width="880" height="32" fill="url(#tb-d)"/>
+    <line x1="0" y1="32" x2="880" y2="32" stroke="#2d4356" stroke-width="1"/>
+
+    <circle cx="20" cy="16" r="6.5" fill="#19a974"/>
+    <circle cx="20" cy="16" r="2" fill="#ffffff" opacity="0.85"/>
+
+    <text x="34" y="20" fill="#e8f1fa" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="600">
+      Goodreads — Recently Completed
+    </text>
+
+    <rect x="778" y="7" width="22" height="18" rx="4" fill="#243546" stroke="#3d556e" stroke-width="1"/>
+    <line x1="784" y1="19" x2="794" y2="19" stroke="#c9d9e8" stroke-width="1.6"/>
+
+    <rect x="805" y="7" width="22" height="18" rx="4" fill="#243546" stroke="#3d556e" stroke-width="1"/>
+    <rect x="811" y="12" width="10" height="8" rx="1" fill="none" stroke="#c9d9e8" stroke-width="1.4"/>
+
+    <rect x="832" y="7" width="34" height="18" rx="4" fill="url(#closeGrad-d)" stroke="#7d2515" stroke-width="1"/>
+    <path d="M845 12.5 L853 19.5 M853 12.5 L845 19.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+
+    
+
+    <line x1="0" y1="276" x2="880" y2="276" stroke="#24374a" stroke-width="1"/>
+    <circle cx="18" cy="288" r="3.5" fill="#19a974"/>
+    <text x="28" y="291.5" fill="#8fa6bd" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">
+      shelf: read · 0 books synced
+    </text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="299" rx="8"
+        fill="none" stroke="#2d4356" stroke-width="1.2"/>
+</svg>
