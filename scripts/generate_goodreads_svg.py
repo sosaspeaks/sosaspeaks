@@ -138,26 +138,3 @@ def build_svg(books, theme: str) -> str:
   {"".join(cards_svg)}
 </svg>
 """
-
-
-def update_readme_cache_buster():
-    readme_path = "README.md"
-    if not os.path.exists(readme_path):
-        return
-    with open(readme_path, "r", encoding="utf-8") as f:
-        content = f.read()
-    v = int(time.time())
-    content = re.sub(
-        r"(goodreads-(?:dark|light)\.svg)\?v=\d+", rf"\1?v={v}", content
-    )
-    with open(readme_path, "w", encoding="utf-8") as f:
-        f.write(content)
-
-
-if __name__ == "__main__":
-    books = parse_books()
-    with open("goodreads-dark.svg", "w", encoding="utf-8") as f:
-        f.write(build_svg(books, "dark"))
-    with open("goodreads-light.svg", "w", encoding="utf-8") as f:
-        f.write(build_svg(books, "light"))
-    update_readme_cache_buster()
