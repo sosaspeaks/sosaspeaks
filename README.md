@@ -39,14 +39,13 @@
 ---
 
 ## 📚 Books I'm Currently Reading
-<!-- GOODREADS-LIST:START -->
-- [Hyperpolitics: Extreme Politicization without Political Consequences](https://www.goodreads.com/review/show/8947765449?utm_medium=api&utm_source=rss) by Anton Jäger (⭐️3.9)
-- [Programmed to Kill: The Politics of Serial Murder](https://www.goodreads.com/review/show/8944068083?utm_medium=api&utm_source=rss) by David McGowan (⭐️3.88)
-- [Everyday Life in the North Korean Revolution, 1945–1950](https://www.goodreads.com/review/show/7271374117?utm_medium=api&utm_source=rss) by Suzy Kim (⭐️4.26)
-- [Socialism…Seriously: A Brief Guide to Human Liberation](https://www.goodreads.com/review/show/8827868767?utm_medium=api&utm_source=rss) by Danny Katch (⭐️3.89)
-- [Economic and Philosophic Manuscripts of 1844](https://www.goodreads.com/review/show/7231140920?utm_medium=api&utm_source=rss) by Karl Marx (⭐️4.23)
-- [Zionist Relations with Nazi Germany](https://www.goodreads.com/review/show/7647290621?utm_medium=api&utm_source=rss) by Faris Yahya (⭐️4.25)
-<!-- GOODREADS-LIST:END -->
+<a href="https://www.goodreads.com/user/show/186650794">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="goodreads-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="goodreads-light.svg?v=1" />
+    <img alt="Recently Completed Books on Goodreads" src="goodreads-dark.svg?v=1" />
+  </picture>
+</a>
 
 ---
 
