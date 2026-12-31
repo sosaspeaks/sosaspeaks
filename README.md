@@ -3,7 +3,7 @@
   <source media="(prefers-color-scheme: light)" srcset="sosaspeaks-logo-blk.png" />
   <img alt="sosaspeaks" src="sosaspeaks-logo-blk.png" />
 </picture>
-                    
+
 ---
 
 <picture>
@@ -14,8 +14,8 @@
 
 > ## “How it is we have so much information, but know so little?”
 
-🎓 *Computing & Law @ Northeastern University '29*  
-🎻 *10+ years on violin*  
+🎓 *Computing & Law @ Northeastern University '29*
+🎻 *10+ years on violin*
 🌐 *Writing, music logging & digital archiving at [sosaspeaks.org](https://sosaspeaks.org)*
 
 ---
@@ -38,12 +38,12 @@
 
 ---
 
-## 📚 Books I'm Currently Reading
+## 📚 Recently Completed Books
 <a href="https://www.goodreads.com/user/show/186650794">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="goodreads-dark.svg?v=1798727723" />
-    <source media="(prefers-color-scheme: light)" srcset="goodreads-light.svg?v=1798727723" />
-    <img alt="Recently Completed Books on Goodreads" src="goodreads-dark.svg?v=1798727723" />
+    <source media="(prefers-color-scheme: dark)" srcset="goodreads-dark.svg?v=1798761000" />
+    <source media="(prefers-color-scheme: light)" srcset="goodreads-light.svg?v=1798761000" />
+    <img alt="Recently Completed Books on Goodreads" src="goodreads-dark.svg?v=1798761000" />
   </picture>
 </a>
 

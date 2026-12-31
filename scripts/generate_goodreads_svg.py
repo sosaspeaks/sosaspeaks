@@ -14,6 +14,7 @@ import math
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
@@ -155,8 +156,8 @@ def strip_tags(fragment: str) -> str:
 
 
 def clean_author(author: str) -> str:
-    # Goodreads table view formats authors as "Last, First" — flip to "First Last"
-    author = re.sub(r"\*$", "", author).strip()
+    # Normalize whitespace and flip "Last, First" to "First Last" if present
+    author = re.sub(r"\s+", " ", re.sub(r"\*$", "", author)).strip()
     if "," in author:
         parts = [p.strip() for p in author.split(",", 1)]
         if len(parts) == 2 and parts[1]:
@@ -165,72 +166,99 @@ def clean_author(author: str) -> str:
 
 
 def upgrade_cover_url(url: str) -> str:
-    return re.sub(r"\._S[XY]\d+_\.", "._SY318_.", url)
+    return re.sub(r"\._(?:S[XY]\d+_)+\.", "._SY318_.", url)
+
+
+def extract_widget_html(js_body: str) -> str:
+    m = re.search(r"var\s+widget_code\s*=\s*'((?:\\.|[^'\\])*)'", js_body, re.S)
+    if not m:
+        return ""
+    escapes = {
+        "n": "\n",
+        "r": "\r",
+        "t": "\t",
+        "'": "'",
+        '"': '"',
+        "/": "/",
+        "\\": "\\",
+    }
+    return re.sub(
+        r"\\(.)",
+        lambda match: escapes.get(match.group(1), match.group(1)),
+        m.group(1),
+    )
+
+
+def parse_rating_stars(rating_html: str) -> float:
+    active = len(re.findall(r"star_active\.png", rating_html))
+    partial = sum(
+        int(pct) / 100.0 for pct in re.findall(r"star_(\d+)pct\.png", rating_html)
+    )
+    return round(min(5.0, active + partial), 1)
 
 
 def fetch_recent_books(user_id: str, limit: int = CARD_COUNT) -> list[dict[str, Any]]:
-    from playwright.sync_api import sync_playwright
-
+    # Use a fresh widget_id per run so Goodreads does not serve a stale cached widget.
+    widget_id = int(time.time())
     url = (
-        f"https://www.goodreads.com/review/list/{user_id}"
-        f"?shelf=read&sort=date_read&order=d&view=table&per_page=20"
+        f"https://www.goodreads.com/review/custom_widget/{user_id}"
+        f"?cover_size=medium&num_books={limit}&order=d&shelf=read"
+        f"&show_author=1&show_cover=1&show_rating=1&show_review=0"
+        f"&show_tags=0&show_title=1&sort=date_read&widget_id={widget_id}"
     )
-    print(f"Fetching public Goodreads shelf via Playwright: {url}")
+    print(f"Fetching public Goodreads custom widget for user {user_id}")
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
-            viewport={"width": 1280, "height": 800},
-            locale="en-US",
-        )
-        page_obj = context.new_page()
-        page_obj.goto(url, wait_until="domcontentloaded", timeout=45000)
-        try:
-            page_obj.wait_for_selector('tr[id^="review_"]', timeout=20000)
-        except Exception:
-            pass
-        page = page_obj.content()
-        browser.close()
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.raise_for_status()
 
-    rows = re.findall(r'<tr[^>]*id="review_\d+"[^>]*>(.*?)</tr>', page, re.S)
-    if not rows:
-        title_m = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
-        page_title = strip_tags(title_m.group(1)) if title_m else "unknown"
-        print(
-            f"Warning: 0 review rows found (len={len(page)}, title={page_title!r}).",
-            file=sys.stderr,
+    widget_html = extract_widget_html(resp.text)
+    if "gr_custom_container_" not in widget_html:
+        raise RuntimeError(
+            f"Unexpected Goodreads custom_widget response (HTTP {resp.status_code}, len={len(resp.text)})."
         )
+
+    chunks = re.split(r'<div class="gr_custom_each_container_[^"]*">', widget_html)[1:]
+    if not chunks:
+        print("Warning: Goodreads widget returned 0 books on the 'read' shelf.", file=sys.stderr)
         return []
 
     books: list[dict[str, Any]] = []
-    for row in rows:
-        cover_m = re.search(r'class="field cover".*?<img[^>]+src="([^"]+)"', row, re.S)
-        cover_url = html.unescape(cover_m.group(1)) if cover_m else ""
-
-        title_m = re.search(r'class="field title".*?<a[^>]*title="([^"]+)"', row, re.S)
-        if title_m:
-            title = html.unescape(title_m.group(1)).strip()
-        else:
-            title_a = re.search(r'class="field title".*?<a[^>]*>(.*?)</a>', row, re.S)
-            title = strip_tags(title_a.group(1)) if title_a else "Untitled"
-
-        author_m = re.search(r'class="field author".*?<a[^>]*>(.*?)</a>', row, re.S)
-        author = clean_author(strip_tags(author_m.group(1))) if author_m else "Unknown Author"
-
-        rating_td = re.search(r'class="field rating"(.*?)</td>', row, re.S)
-        rating = 0.0
-        if rating_td:
-            rating = float(len(re.findall(r"staticStar p10", rating_td.group(1))))
-
-        date_m = re.search(
-            r'class="field date_read".*?<span[^>]*class="date_read_value"[^>]*>(.*?)</span>',
-            row,
+    for chunk in chunks:
+        cover_m = re.search(
+            r'class="gr_custom_book_container_[^"]*".*?<img[^>]+src="([^"]+)"',
+            chunk,
             re.S,
         )
-        date_read = strip_tags(date_m.group(1)) if date_m else ""
-        if date_read.lower() in ("not set", ""):
-            date_read = ""
+        cover_url = html.unescape(cover_m.group(1)) if cover_m else ""
+
+        title_m = re.search(
+            r'class="gr_custom_title_[^"]*".*?<a[^>]*>(.*?)</a>',
+            chunk,
+            re.S,
+        )
+        if title_m:
+            title = strip_tags(title_m.group(1))
+        else:
+            title_attr = re.search(
+                r'class="gr_custom_book_container_[^"]*".*?<a[^>]+title="([^"]+)"',
+                chunk,
+                re.S,
+            )
+            title = html.unescape(title_attr.group(1)).strip() if title_attr else "Untitled"
+
+        author_m = re.search(
+            r'class="gr_custom_author_[^"]*".*?<a[^>]*>(.*?)</a>',
+            chunk,
+            re.S,
+        )
+        author = clean_author(strip_tags(author_m.group(1))) if author_m else "Unknown Author"
+
+        rating_m = re.search(
+            r'class="gr_custom_rating_[^"]*"(.*?)</div>',
+            chunk,
+            re.S,
+        )
+        rating = parse_rating_stars(rating_m.group(1)) if rating_m else 0.0
 
         books.append(
             {
@@ -238,7 +266,7 @@ def fetch_recent_books(user_id: str, limit: int = CARD_COUNT) -> list[dict[str, 
                 "author": author,
                 "rating": rating,
                 "cover_url": cover_url,
-                "date_read": date_read,
+                "date_read": "",
             }
         )
         if len(books) >= limit:

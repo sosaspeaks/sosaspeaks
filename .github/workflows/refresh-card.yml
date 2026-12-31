@@ -2,7 +2,7 @@
 #
 # Refreshes dark_mode.svg / light_mode.svg from gh-ascii, generates
 # sosaspins-dark.svg / sosaspins-light.svg from Supabase (public.spins),
-# and generates goodreads-dark.svg / goodreads-light.svg from Goodreads RSS,
+# and generates goodreads-dark.svg / goodreads-light.svg from Goodreads' custom widget,
 # cache-busting ?v=<timestamp> query params in README.md when any SVG changes.
 
 name: Refresh gh-ascii, SosaSpins & Goodreads cards
@@ -33,9 +33,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: |
-          python -m pip install --quiet --upgrade requests Pillow playwright
-          python -m playwright install chromium
+        run: python -m pip install --quiet --upgrade requests Pillow
 
       - name: Download gh-ascii themes
         env:
