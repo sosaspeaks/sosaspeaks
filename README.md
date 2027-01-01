@@ -7,9 +7,9 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=1798727723" />
-  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=1798727723" />
-  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg?v=1798727723" />
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=1798815577" />
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=1798815577" />
+  <img alt="sosaspeaks's GitHub profile" src="dark_mode.svg?v=1798815577" />
 </picture>
 
 > ## “How it is we have so much information, but know so little?”
@@ -30,9 +30,9 @@
 
 <a href="https://sosaspeaks.org/sosaspins.html">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="sosaspins-dark.svg?v=1798727723" />
-    <source media="(prefers-color-scheme: light)" srcset="sosaspins-light.svg?v=1798727723" />
-    <img alt="Recent SosaSpins Album Ratings" src="sosaspins-dark.svg?v=1798727723" />
+    <source media="(prefers-color-scheme: dark)" srcset="sosaspins-dark.svg?v=1798815577" />
+    <source media="(prefers-color-scheme: light)" srcset="sosaspins-light.svg?v=1798815577" />
+    <img alt="Recent SosaSpins Album Ratings" src="sosaspins-dark.svg?v=1798815577" />
   </picture>
 </a>
 
@@ -41,9 +41,9 @@
 ## 📚 Recently Completed Books
 <a href="https://www.goodreads.com/user/show/186650794">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="goodreads-dark.svg?v=1798761000" />
-    <source media="(prefers-color-scheme: light)" srcset="goodreads-light.svg?v=1798761000" />
-    <img alt="Recently Completed Books on Goodreads" src="goodreads-dark.svg?v=1798761000" />
+    <source media="(prefers-color-scheme: dark)" srcset="goodreads-dark.svg?v=1798815577" />
+    <source media="(prefers-color-scheme: light)" srcset="goodreads-light.svg?v=1798815577" />
+    <img alt="Recently Completed Books on Goodreads" src="goodreads-dark.svg?v=1798815577" />
   </picture>
 </a>
 
